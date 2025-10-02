@@ -1,36 +1,166 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DiagramTik
 
-## Getting Started
+![DiagramTik Logo](https://via.placeholder.com/200x60/000000/FFFFFF?text=DiagramTik)
 
-First, run the development server:
+> Um clone moderno do Mermaid.live com foco em performance, experiência do usuário e monetização sustentável.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🎯 Visão Geral
+
+DiagramTik é uma aplicação web moderna que replica e aprimora a funcionalidade do Mermaid.live, oferecendo edição de diagramas em tempo real, preview instantâneo, compartilhamento e capacidades de exportação. Construído com performance e experiência do usuário como prioridades máximas.
+
+## ✨ Features (Phase 1 - MVP)
+
+- 🖥️ **Editor em Tempo Real** - Monaco Editor com syntax highlighting
+- 👁️ **Preview Instantâneo** - Renderização em tempo real com Mermaid.js
+- 📤 **Exportação Básica** - PNG/SVG client-side
+- 🌙 **Theme Toggle** - Modo escuro/claro
+- 💾 **Persistência Local** - Auto-save com LocalStorage
+- 🔗 **Compartilhamento** - Share via URL params
+- 📱 **Design Responsivo** - Mobile-first approach
+
+## 🛠️ Stack Tecnológica
+
+### Core Framework
+- **Next.js 14** - App Router para desenvolvimento React moderno
+- **React 18** - Server Components + Client Components
+- **TypeScript** - Type safety completa na aplicação
+
+### UI & Styling
+- **Tailwind CSS** - Framework CSS utility-first
+- **Lucide React** - Biblioteca de ícones moderna
+- **Framer Motion** - Animações e transições suaves
+
+### Editor & Diagramas
+- **Mermaid.js** - Engine de renderização de diagramas
+- **Monaco Editor** - Experiência de editor VS Code
+- **React-Monaco-Editor** - Wrapper de integração React
+
+### Estado & Dados
+- **Zustand** - Gerenciamento de estado leve
+- **Local Storage** - Persistência client-side
+
+## 🏗️ Arquitetura
+
+```
+src/
+├── app/                 # Next.js 14 App Router
+│   ├── (main)/         # Grupo de layout principal
+│   ├── api/            # Rotas de API
+│   └── globals.css     # Estilos globais
+├── components/         # Componentes UI reutilizáveis
+├── lib/               # Utilitários e configurações
+├── hooks/             # Custom React hooks
+├── stores/            # Gerenciamento de estado
+└── types/             # Definições TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Pré-requisitos
+- Node.js 18+ 
+- npm, yarn, pnpm ou bun
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Instalação
 
-## Learn More
+1. Clone o repositório:
+```bash
+git clone https://github.com/juniorsalzano/diagramtik.git
+cd diagramtik
+```
 
-To learn more about Next.js, take a look at the following resources:
+2. Instale as dependências:
+```bash
+npm install
+# ou
+yarn install
+# ou
+pnpm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Execute o servidor de desenvolvimento:
+```bash
+npm run dev
+# ou
+yarn dev
+# ou
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-## Deploy on Vercel
+## 📋 Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Phase 1 - MVP (Atual)
+- [x] Configuração inicial do projeto
+- [ ] Editor Monaco com syntax highlighting
+- [ ] Preview em tempo real com Mermaid.js
+- [ ] Sistema de temas (dark/light)
+- [ ] Persistência local
+- [ ] Exportação básica (PNG/SVG)
+- [ ] Compartilhamento via URL
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Phase 2 - Freemium
+- [ ] Sistema de autenticação
+- [ ] Armazenamento em nuvem
+- [ ] Links de compartilhamento curtos
+- [ ] Galeria de diagramas
+- [ ] Exportação premium
+- [ ] Histórico de versões
+
+### Phase 3 - Business
+- [ ] Colaboração em tempo real
+- [ ] Workspaces de equipe
+- [ ] Sistema de permissões
+- [ ] SSO empresarial
+- [ ] API access
+- [ ] Analytics avançado
+
+## 🎨 Design Guidelines
+
+- Usar componentes Server por padrão, Client quando necessário
+- Seguir convenções do Next.js 14 App Router
+- Mobile-first responsive design
+- Utilizar Tailwind CSS utility classes
+- Implementar error boundaries apropriados
+
+## 🧪 Estratégia de Testes
+
+- Testes unitários com Jest + React Testing Library
+- Testes de integração para rotas API
+- Testes E2E com Playwright (futuro)
+- Testes de regressão visual para diagramas
+
+## 📊 Métricas de Sucesso (Phase 1)
+
+- 1,000 MAU (Monthly Active Users)
+- 50+ diagramas criados/dia
+- 20% retention (7 dias)
+
+## 🤝 Contribuindo
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está licenciado sob a licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## 👨‍💻 Autor
+
+**Junior Salzano**
+- GitHub: [@juniorsalzano](https://github.com/juniorsalzano)
+- Email: junior_salzano@hotmail.com
+
+## 🙏 Acknowledgments
+
+- [Mermaid.js](https://mermaid.js.org/) pela excelente biblioteca de diagramas
+- [Monaco Editor](https://microsoft.github.io/monaco-editor/) pela experiência de editor
+- [Next.js](https://nextjs.org/) pelo framework incrível
+- [Vercel](https://vercel.com/) pela plataforma de deployment
+
+---
+
+⭐ **Star este repositório se ele te ajudou!**
