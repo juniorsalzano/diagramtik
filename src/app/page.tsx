@@ -2,13 +2,13 @@
 
 import Header from '@/components/Header';
 import CodeEditor from '@/components/CodeEditor';
+import DiagramPreview from '@/components/diagram-preview';
 import { useDiagramStore } from '@/stores/diagram';
 import mermaid from 'mermaid';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Home() {
   const { code } = useDiagramStore();
-  const diagramRef = useRef<HTMLDivElement>(null);
   const [svgContent, setSvgContent] = useState<string>('');
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function Home() {
 
   useEffect(() => {
     const renderDiagram = async () => {
-      if (!code.trim() || !diagramRef.current) return;
+      if (!code.trim()) return;
       
       try {
         const { svg } = await mermaid.render('diagram', code);
@@ -52,13 +52,7 @@ export default function Home() {
         </div>
         
         {/* PREVIEW - Lado Direito */}
-        <div className="flex-1 bg-gray-900 flex items-center justify-center">
-          <div 
-            ref={diagramRef}
-            className="w-full h-full flex items-center justify-center"
-            dangerouslySetInnerHTML={{ __html: svgContent }}
-          />
-        </div>
+        <DiagramPreview svgContent={svgContent} />
       </div>
     </div>
   );
