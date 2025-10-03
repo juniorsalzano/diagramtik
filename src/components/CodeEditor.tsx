@@ -2,20 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
+import { useDiagramStore } from '@/stores/diagram';
 
 interface CodeEditorProps {
   className?: string;
 }
 
 export default function CodeEditor({ className }: CodeEditorProps) {
-  // Código inicial padrão
-  const [code, setCode] = useState(`stateDiagram-v2
-    [*] --> Agendado: Campanha criada com início futuro
-    Agendado --> Ativo: Chegou data de início
-    Ativo --> Processando: Início de envio em massa
-    Processando --> Ativo: Fim do envio em massa
-    Ativo --> Expirado: Passou data de fim
-    Agendado --> Expirado: Passou data de fim sem iniciar`);
+  const { code, setCode } = useDiagramStore();
 
   const [isDark, setIsDark] = useState(false);
 
@@ -38,9 +32,9 @@ export default function CodeEditor({ className }: CodeEditorProps) {
   }, []);
 
   return (
-    <div className={`mx-8 my-4 ${className || ''}`}>
+    <div className={`px-8 py-4 ${className || ''}`}>
       {/* Container da janela com bordas arredondadas */}
-      <div className="flex flex-col h-auto rounded-lg border-2 border-border shadow-2xl bg-card overflow-hidden">
+      <div className="flex flex-col h-full rounded-lg border-2 border-border shadow-2xl bg-card overflow-hidden">
         {/* Header do Editor */}
         <div className="flex items-center justify-between px-4 py-3 bg-muted/50 border-b border-border">
           <div className="flex items-center gap-2">
@@ -67,9 +61,9 @@ export default function CodeEditor({ className }: CodeEditorProps) {
         </div>
 
         {/* Monaco Editor */}
-        <div className="flex-1 min-h-[400px] bg-background">
+        <div className="flex-1 bg-background min-h-0">
           <Editor
-            height="400px"
+            height="100%"
             defaultLanguage="yaml"
             value={code}
             onChange={(value) => setCode(value || '')}
