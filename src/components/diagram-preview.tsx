@@ -10,6 +10,8 @@ interface DiagramPreviewProps {
   onFullScreen?: () => void;
   hideControls?: boolean;
   showGrid?: boolean;
+  /** Changing this value refits the next rendered diagram to the viewport (e.g. after an agent update). */
+  refitKey?: number;
   /** Extra overlays rendered on top of the canvas (toolbars, status, etc.). */
   children?: ReactNode;
   className?: string;
@@ -22,12 +24,15 @@ export default function DiagramPreview({
   onFullScreen,
   hideControls = false,
   showGrid = false,
+  refitKey,
   children,
   className,
 }: DiagramPreviewProps) {
   const transformRef = useRef<ReactZoomPanPinchContentRef>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const hasFittedRef = useRef(false);
+  const hasEverFittedRef = useRef(false);
+  const lastRefitKeyRef = useRef(refitKey);
 
   const fitToView = useCallback((animationTime = FIT_ANIMATION_MS) => {
     const svgElement = contentRef.current?.querySelector('svg');
@@ -48,11 +53,22 @@ export default function DiagramPreview({
     transformRef.current.centerView(scale, animationTime);
   }, []);
 
-  // Fit the first diagram to the viewport; later edits keep the user's pan/zoom.
+  // Fit the first diagram to the viewport, and the next one after refitKey changes;
+  // the user's own edits keep their pan/zoom.
+  useEffect(() => {
+    if (refitKey !== lastRefitKeyRef.current) {
+      lastRefitKeyRef.current = refitKey;
+      hasFittedRef.current = false;
+    }
+  }, [refitKey]);
+
   useEffect(() => {
     if (!svgContent || hasFittedRef.current) return;
+    // The first fit is instant; later refits animate so the change of zoom is visible.
+    const animationTime = hasEverFittedRef.current ? FIT_ANIMATION_MS : 0;
     hasFittedRef.current = true;
-    requestAnimationFrame(() => fitToView(0));
+    hasEverFittedRef.current = true;
+    requestAnimationFrame(() => fitToView(animationTime));
   }, [svgContent, fitToView]);
 
   return (

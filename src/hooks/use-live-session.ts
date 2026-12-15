@@ -78,6 +78,8 @@ export function useLiveSession() {
   const [status, setStatus] = useState<LiveStatus>('idle');
   const [endReason, setEndReason] = useState<LiveEndReason | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  // Bumped whenever an agent snapshot replaces the editor content, so the preview can refit.
+  const [agentUpdateCount, setAgentUpdateCount] = useState(0);
 
   useEffect(() => {
     const id = resolveLiveSessionId(window.location.search, readStoredSessionId());
@@ -129,7 +131,9 @@ export function useLiveSession() {
         switch (message.type) {
           case 'snapshot': {
             const snapshot = { code: message.code, config: message.config };
-            applyAgentSnapshot(snapshot, { current: currentSnapshot, saveToHistory, load: loadSnapshot });
+            if (applyAgentSnapshot(snapshot, { current: currentSnapshot, saveToHistory, load: loadSnapshot })) {
+              setAgentUpdateCount((count) => count + 1);
+            }
             lastSynced = snapshot;
             hasRejectedEdit = false;
             setSyncError(null);
@@ -196,5 +200,5 @@ export function useLiveSession() {
     setSyncError(null);
   }, []);
 
-  return { status, endReason, isOutOfSync: syncError !== null, syncError, disconnect };
+  return { status, endReason, isOutOfSync: syncError !== null, syncError, agentUpdateCount, disconnect };
 }
