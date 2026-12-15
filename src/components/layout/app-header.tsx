@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { History } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,8 @@ import { Button } from '@/components/ui/button';
 interface AppHeaderProps {
   onOpenHistory: () => void;
   onOpenShare: () => void;
+  /** Live session controls, shown before the GitHub link. */
+  liveSlot?: ReactNode;
 }
 
 const REPOSITORY_URL = 'https://github.com/juniorsalzano/diagramtik';
@@ -19,7 +22,7 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-export default function AppHeader({ onOpenHistory, onOpenShare }: AppHeaderProps) {
+export default function AppHeader({ onOpenHistory, onOpenShare, liveSlot }: AppHeaderProps) {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between px-6">
       <h1>
@@ -27,6 +30,7 @@ export default function AppHeader({ onOpenHistory, onOpenShare }: AppHeaderProps
       </h1>
 
       <div className="flex items-center gap-2">
+        {liveSlot}
         <a
           href={REPOSITORY_URL}
           target="_blank"

@@ -10,10 +10,13 @@ import EditorPanel from '@/components/editor/editor-panel';
 import SampleDiagrams from '@/components/editor/sample-diagrams';
 import HistoryDialog from '@/components/history/history-dialog';
 import AppHeader from '@/components/layout/app-header';
+import LiveSessionBadge, { isActiveLiveStatus } from '@/components/live/live-session-badge';
+import LiveSessionEnded from '@/components/live/live-session-ended';
 import ShareDialog from '@/components/share/share-dialog';
 import { CollapsibleSection } from '@/components/ui/collapsible-section';
 import { useHistoryAutosave } from '@/hooks/use-history-autosave';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useLiveSession } from '@/hooks/use-live-session';
 import { useMermaidRender } from '@/hooks/use-mermaid-render';
 import { useResizableWidth } from '@/hooks/use-resizable-width';
 import { useUrlStateSync } from '@/hooks/use-url-state-sync';
@@ -37,6 +40,7 @@ export default function EditPage() {
 
   useUrlStateSync();
   useHistoryAutosave();
+  const live = useLiveSession();
 
   const handleFullScreen = () => {
     window.open(buildStateUrl('/view', useDiagramStore.getState().toSerializedState()), '_blank', 'noopener');
@@ -44,7 +48,14 @@ export default function EditPage() {
 
   return (
     <div className="flex h-screen flex-col bg-background">
-      <AppHeader onOpenHistory={() => setOpenDialog('history')} onOpenShare={() => setOpenDialog('share')} />
+      <AppHeader
+        onOpenHistory={() => setOpenDialog('history')}
+        onOpenShare={() => setOpenDialog('share')}
+        liveSlot={
+          isActiveLiveStatus(live.status) && <LiveSessionBadge status={live.status} onDisconnect={live.disconnect} />
+        }
+      />
+      {live.status === 'ended' && <LiveSessionEnded reason={live.endReason} onClose={live.disconnect} />}
 
       <main className="flex min-h-0 flex-1 px-6 pb-6">
         <aside style={{ width: sidebarWidth }} className="flex min-h-0 shrink-0 flex-col gap-6">
