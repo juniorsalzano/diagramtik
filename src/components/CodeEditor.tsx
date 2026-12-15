@@ -4,12 +4,18 @@ import { useState, useEffect } from 'react';
 import Editor from '@monaco-editor/react';
 import { useDiagramStore } from '@/stores/diagram';
 
+type EditorTab = 'code' | 'config';
+
 interface CodeEditorProps {
   className?: string;
+  error?: string | null;
 }
 
-export default function CodeEditor({ className }: CodeEditorProps) {
-  const { code, setCode } = useDiagramStore();
+export default function CodeEditor({ className, error }: CodeEditorProps) {
+  const { code, config, setCode, setConfig } = useDiagramStore();
+  const [activeTab, setActiveTab] = useState<EditorTab>('code');
+  const isCodeTab = activeTab === 'code';
+  const value = isCodeTab ? code : config;
 
   const [isDark, setIsDark] = useState(false);
 
@@ -42,7 +48,18 @@ export default function CodeEditor({ className }: CodeEditorProps) {
             <div className="w-3 h-3 rounded-full bg-yellow-500 shadow-sm"></div>
             <div className="w-3 h-3 rounded-full bg-green-500 shadow-sm"></div>
             <div className="ml-4 flex items-center gap-2">
-              <span className="text-sm font-medium text-foreground">Code</span>
+              {(['code', 'config'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setActiveTab(tab)}
+                  className={`rounded px-2 py-0.5 text-sm capitalize transition-colors ${
+                    activeTab === tab ? 'bg-background font-medium text-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
               <div className="w-px h-4 bg-border"></div>
               <span className="text-sm text-muted-foreground">Auto-Update</span>
               <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
@@ -50,7 +67,7 @@ export default function CodeEditor({ className }: CodeEditorProps) {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
-              Mermaid
+              {isCodeTab ? 'Mermaid' : 'JSON'}
             </span>
             <button className="text-muted-foreground hover:text-foreground transition-colors">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -64,9 +81,10 @@ export default function CodeEditor({ className }: CodeEditorProps) {
         <div className="flex-1 bg-background min-h-0">
           <Editor
             height="100%"
-            defaultLanguage="yaml"
-            value={code}
-            onChange={(value) => setCode(value || '')}
+            path={activeTab}
+            language={isCodeTab ? 'yaml' : 'json'}
+            value={value}
+            onChange={(newValue) => (isCodeTab ? setCode : setConfig)(newValue ?? '')}
             theme={isDark ? "vs-dark" : "vs"}
             options={{
               minimap: { enabled: false },
@@ -93,17 +111,23 @@ export default function CodeEditor({ className }: CodeEditorProps) {
           />
         </div>
 
+        {error && (
+          <pre className="max-h-32 overflow-auto border-t border-border bg-red-500/10 px-4 py-2 text-xs whitespace-pre-wrap text-red-600">
+            {error}
+          </pre>
+        )}
+
         {/* Footer com informações */}
         <div className="px-4 py-2 bg-muted/50 border-t border-border">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-3">
-              <span className="text-muted-foreground">Ln {code.split('\n').length}</span>
+              <span className="text-muted-foreground">Ln {value.split('\n').length}</span>
               <span className="text-muted-foreground">UTF-8</span>
-              <span className="text-muted-foreground">Mermaid</span>
+              <span className="text-muted-foreground">{isCodeTab ? 'Mermaid' : 'JSON'}</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-primary"></div>
-              <span className="text-foreground">Ready</span>
+              <div className={`w-2 h-2 rounded-full ${error ? 'bg-red-500' : 'bg-primary'}`}></div>
+              <span className="text-foreground">{error ? 'Syntax error' : 'Ready'}</span>
             </div>
           </div>
         </div>

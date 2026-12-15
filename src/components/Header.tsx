@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function Header() {
+interface HeaderProps {
+  children?: ReactNode;
+}
+
+export default function Header({ children }: HeaderProps) {
   // Detectar tema inicial
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -34,6 +38,8 @@ export default function Header() {
 
         {/* Botões do lado direito */}
         <div className="flex items-center gap-2">
+          {children}
+
           {/* Theme Toggle */}
           <Button
             variant="ghost"

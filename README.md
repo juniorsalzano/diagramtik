@@ -92,12 +92,12 @@ pnpm dev
 
 ### Phase 1 - MVP (Atual)
 - [x] Configuração inicial do projeto
-- [ ] Editor Monaco com syntax highlighting
-- [ ] Preview em tempo real com Mermaid.js
-- [ ] Sistema de temas (dark/light)
-- [ ] Persistência local
-- [ ] Exportação básica (PNG/SVG)
-- [ ] Compartilhamento via URL
+- [x] Editor Monaco com syntax highlighting (abas Code / Config)
+- [x] Preview em tempo real com Mermaid.js (zoom, pan, reset e tela cheia em `/view`)
+- [x] Sistema de temas (dark/light)
+- [x] Persistência local
+- [x] Exportação básica (PNG/SVG)
+- [x] Compartilhamento via URL (formato `#pako:` compatível com links do mermaid.live)
 
 ### Phase 2 - Freemium
 - [ ] Sistema de autenticação
