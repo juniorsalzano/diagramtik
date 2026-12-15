@@ -1,7 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { History } from 'lucide-react';
+import Link from 'next/link';
+import { Bot, History } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 
@@ -31,6 +32,14 @@ export default function AppHeader({ onOpenHistory, onOpenShare, liveSlot }: AppH
 
       <div className="flex items-center gap-2">
         {liveSlot}
+        <Link
+          href="/mcp"
+          aria-label="Conectar agente"
+          title="Conectar agente"
+          className="flex h-9 w-9 items-center justify-center rounded-md hover:bg-panel"
+        >
+          <Bot className="h-5 w-5" />
+        </Link>
         <a
           href={REPOSITORY_URL}
           target="_blank"
