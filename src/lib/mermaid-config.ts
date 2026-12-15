@@ -79,13 +79,17 @@ export function getExportBackground(isDark: boolean): string {
  * The config can come from a shared link or from an AI agent, so it is untrusted.
  * `securityLevel: 'strict'` is what makes Mermaid sanitize the HTML in labels; it is applied
  * last so nothing in the user-provided config can override it.
+ * `dompurifyConfig` is dropped too: Mermaid uses it in place of its default DOMPurify options
+ * even in strict mode, so a config like `{"dompurifyConfig":{"ADD_ATTR":["onerror"]}}` would
+ * loosen the sanitization. The app never sets it itself.
  */
 export function buildMermaidInitConfig(
   config: MermaidConfig,
   rough: boolean
 ): MermaidConfig {
+  const { dompurifyConfig: _ignored, ...safeConfig } = config
   return {
-    ...config,
+    ...safeConfig,
     ...(rough && { look: 'handDrawn' }),
     startOnLoad: false,
     securityLevel: 'strict',
