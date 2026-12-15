@@ -93,13 +93,17 @@ export function ClientTabs({
         tabIndex={active.snippet ? undefined : 0}
         className="focus-visible:outline-primary pt-6 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <ol className="marker:text-muted-foreground list-decimal space-y-2 pl-5 marker:font-mono marker:text-sm">
-          {active.steps.map((step) => (
-            <li key={step} className="pl-1.5">
-              {step}
-            </li>
-          ))}
-        </ol>
+        {active.steps.length === 1 ? (
+          <p>{active.steps[0]}</p>
+        ) : (
+          <ol className="marker:text-muted-foreground list-decimal space-y-2 pl-5 marker:font-mono marker:text-sm">
+            {active.steps.map((step) => (
+              <li key={step} className="pl-1.5">
+                {step}
+              </li>
+            ))}
+          </ol>
+        )}
         {active.snippet && (
           <div className="mt-4">
             <CopyField

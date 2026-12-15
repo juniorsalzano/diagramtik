@@ -48,6 +48,13 @@ export function removeLiveParam(url: {
   return `${url.pathname}${query ? `?${query}` : ''}${url.hash}`
 }
 
+/** An unreachable server says nothing about the session, so keep the id for a reload to retry. */
+export function shouldForgetSession(
+  reason: 'expired' | 'not_found' | 'unreachable'
+): boolean {
+  return reason !== 'unreachable'
+}
+
 export function buildLiveSocketUrl(baseUrl: string, sessionId: string): string {
   return `${baseUrl}/sessions/${sessionId}/ws`
 }

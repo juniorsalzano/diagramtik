@@ -12,6 +12,7 @@ import {
   LIVE_SESSION_STORAGE_KEY,
   removeLiveParam,
   resolveLiveSessionId,
+  shouldForgetSession,
   shouldSendEdit,
   type LiveSnapshot,
 } from '@/lib/live-session';
@@ -102,7 +103,7 @@ export function useLiveSession() {
 
     const end = (reason: LiveEndReason) => {
       hasEnded = true;
-      clearStoredSessionId();
+      if (shouldForgetSession(reason)) clearStoredSessionId();
       setEndReason(reason);
       setStatus('ended');
     };

@@ -7,6 +7,7 @@ import {
   readLiveSessionId,
   removeLiveParam,
   resolveLiveSessionId,
+  shouldForgetSession,
   shouldSendEdit,
 } from './live-session'
 
@@ -73,6 +74,13 @@ describe('shouldSendEdit', () => {
     expect(shouldSendEdit({ code: 'b', config: '{}' }, synced)).toBe(true)
     expect(shouldSendEdit({ code: 'a', config: '{"x":1}' }, synced)).toBe(true)
   })
+})
+
+describe('shouldForgetSession', () => {
+  it.each(['expired', 'not_found'] as const)('forgets on %s', (reason) =>
+    expect(shouldForgetSession(reason)).toBe(true))
+  it('keeps the id when the server is unreachable', () =>
+    expect(shouldForgetSession('unreachable')).toBe(false))
 })
 
 describe('applyAgentSnapshot', () => {
