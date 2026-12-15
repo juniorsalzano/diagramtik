@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#14213d",
+  themeColor: "#0b1322",
   width: "device-width",
   initialScale: 1,
 };
@@ -33,12 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning={true}>
+    <html lang="pt-BR" className="dark" suppressHydrationWarning={true}>
       <head>
-        {/* Applies the saved color scheme before paint to avoid a flash of the wrong theme. */}
+        {/* Dark is the default; switches to light before paint when the user chose it. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
+            __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`,
           }}
         />
       </head>

@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import Editor from '@monaco-editor/react';
 import { BookOpen, Code2, Settings } from 'lucide-react';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-import { MERMAID_LANGUAGE_ID, registerMermaidLanguage } from '@/lib/monaco-mermaid';
+import { EDITOR_THEMES, MERMAID_LANGUAGE_ID, setupMonaco } from '@/lib/monaco-mermaid';
 import { cn } from '@/lib/utils';
 import { useDiagramStore } from '@/stores/diagram';
 
@@ -65,8 +65,8 @@ export default function EditorPanel({ error, className }: EditorPanelProps) {
           language={isCodeTab ? MERMAID_LANGUAGE_ID : 'json'}
           value={isCodeTab ? code : config}
           onChange={(value) => (isCodeTab ? setCode : setConfig)(value ?? '')}
-          beforeMount={registerMermaidLanguage}
-          theme={isDark ? 'vs-dark' : 'vs'}
+          beforeMount={setupMonaco}
+          theme={isDark ? EDITOR_THEMES.dark : EDITOR_THEMES.light}
           options={{
             minimap: { enabled: false },
             lineNumbersMinChars: 3,

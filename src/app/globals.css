@@ -21,17 +21,18 @@
 }
 
 .dark {
-  --background: #111827;
-  --foreground: #e5e7eb;
-  --panel: #1f2937;
-  --panel-strong: #374151;
-  --card: #111827;
-  --muted-foreground: #9ca3af;
-  --border: #374151;
+  /* Navy-tinted dark palette, derived from the brand navy (#14213d). */
+  --background: #0b1322;
+  --foreground: #e6ebf5;
+  --panel: #131e33;
+  --panel-strong: #1f2d4a;
+  --card: #0e182b;
+  --muted-foreground: #94a3c0;
+  --border: #22314f;
   --primary: #5ef0bf;
   --primary-foreground: #0b2a22;
-  --canvas: #0b1120;
-  --canvas-dot: #263041;
+  --canvas: #0e182b;
+  --canvas-dot: #24345a;
   --destructive: #f87171;
 }
 

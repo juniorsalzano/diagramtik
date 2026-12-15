@@ -11,7 +11,8 @@ function subscribe(onChange: () => void) {
 }
 
 const getSnapshot = () => document.documentElement.classList.contains('dark');
-const getServerSnapshot = () => false;
+/** Dark is the default scheme (see the inline script in the root layout). */
+const getServerSnapshot = () => true;
 
 /** Reads and toggles the `.dark` class on <html>, persisting the choice. */
 export function useColorScheme() {

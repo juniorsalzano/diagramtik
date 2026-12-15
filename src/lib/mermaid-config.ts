@@ -60,5 +60,5 @@ export function parseMermaidConfig(json: string): MermaidConfig {
 
 /** Background used when rasterizing, so light and dark themes stay readable. */
 export function getExportBackground(isDark: boolean): string {
-  return isDark ? '#111827' : '#ffffff';
+  return isDark ? '#0e182b' : '#ffffff';
 }

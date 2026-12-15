@@ -42,3 +42,71 @@ export function registerMermaidLanguage(monaco: Monaco) {
     },
   });
 }
+
+export const EDITOR_THEMES = { light: 'diagramtik-light', dark: 'diagramtik-dark' } as const;
+
+let areThemesDefined = false;
+
+/** Editor themes matching the app palette (see globals.css), so Monaco blends into the panels. */
+export function defineEditorThemes(monaco: Monaco) {
+  if (areThemesDefined) return;
+  areThemesDefined = true;
+
+  monaco.editor.defineTheme(EDITOR_THEMES.dark, {
+    base: 'vs-dark',
+    inherit: true,
+    rules: [
+      { token: 'type', foreground: '5EF0BF', fontStyle: 'bold' },
+      { token: 'keyword', foreground: '7AA2F7' },
+      { token: 'string', foreground: 'F2C879' },
+      { token: 'operator', foreground: 'C4B5FD' },
+      { token: 'number', foreground: 'FF9E80' },
+      { token: 'comment', foreground: '64748B', fontStyle: 'italic' },
+      { token: 'identifier', foreground: 'E6EBF5' },
+    ],
+    colors: {
+      'editor.background': '#0E182B',
+      'editor.foreground': '#E6EBF5',
+      'editor.lineHighlightBackground': '#131E33',
+      'editor.lineHighlightBorder': '#00000000',
+      'editorLineNumber.foreground': '#3B4C70',
+      'editorLineNumber.activeForeground': '#94A3C0',
+      'editorCursor.foreground': '#5EF0BF',
+      'editor.selectionBackground': '#2B4170',
+      'editor.inactiveSelectionBackground': '#22314F',
+      'editorIndentGuide.background1': '#1F2D4A',
+      'editorWidget.background': '#131E33',
+      'editorWidget.border': '#22314F',
+      'scrollbarSlider.background': '#22314F80',
+      'scrollbarSlider.hoverBackground': '#2B3D66',
+    },
+  });
+
+  monaco.editor.defineTheme(EDITOR_THEMES.light, {
+    base: 'vs',
+    inherit: true,
+    rules: [
+      { token: 'type', foreground: '0B7A5C', fontStyle: 'bold' },
+      { token: 'keyword', foreground: '1D4ED8' },
+      { token: 'string', foreground: 'A15C07' },
+      { token: 'operator', foreground: '7C3AED' },
+      { token: 'number', foreground: 'C2410C' },
+      { token: 'comment', foreground: '94A3B8', fontStyle: 'italic' },
+      { token: 'identifier', foreground: '1F2937' },
+    ],
+    colors: {
+      'editor.background': '#FFFFFF',
+      'editor.lineHighlightBackground': '#F3F4F6',
+      'editor.lineHighlightBorder': '#00000000',
+      'editorLineNumber.foreground': '#B6BDC8',
+      'editorLineNumber.activeForeground': '#4B5563',
+      'editorCursor.foreground': '#0B7A5C',
+    },
+  });
+}
+
+/** Single `beforeMount` hook for the editor: language + themes. */
+export function setupMonaco(monaco: Monaco) {
+  registerMermaidLanguage(monaco);
+  defineEditorThemes(monaco);
+}
