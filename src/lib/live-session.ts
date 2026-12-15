@@ -1,0 +1,102 @@
+export const LIVE_SERVER_URL =
+  process.env.NEXT_PUBLIC_LIVE_SERVER_URL ??
+  'wss://diagramtik-mcp.diagramtik-mcp.workers.dev'
+
+/** How long the editor waits after the last keystroke before sending an edit to the session. */
+export const LIVE_EDIT_DEBOUNCE_MS = 500
+
+export type LiveSnapshot = { code: string; config: string }
+
+export type ServerMessage =
+  | { type: 'snapshot'; code: string; config: string; source: 'agent' | 'user' }
+  | { type: 'error'; message: string }
+  | { type: 'ended'; reason: 'expired' | 'not_found' }
+
+const SESSION_ID_PATTERN = /^[A-Za-z0-9_-]{22}$/
+const RECONNECT_BASE_DELAY_MS = 1000
+const MAX_RECONNECT_ATTEMPTS = 5
+
+export function readLiveSessionId(search: string): string | null {
+  const id = new URLSearchParams(search).get('live')
+  return id !== null && SESSION_ID_PATTERN.test(id) ? id : null
+}
+
+export function buildLiveSocketUrl(baseUrl: string, sessionId: string): string {
+  return `${baseUrl}/sessions/${sessionId}/ws`
+}
+
+/** Parses a WebSocket frame; anything that is not a known protocol message yields null. */
+export function parseServerMessage(raw: unknown): ServerMessage | null {
+  if (typeof raw !== 'string') return null
+
+  let data: unknown
+  try {
+    data = JSON.parse(raw)
+  } catch {
+    return null
+  }
+  if (!data || typeof data !== 'object') return null
+
+  const message = data as Record<string, unknown>
+  switch (message.type) {
+    case 'snapshot':
+      if (
+        typeof message.code === 'string' &&
+        typeof message.config === 'string' &&
+        (message.source === 'agent' || message.source === 'user')
+      ) {
+        return {
+          type: 'snapshot',
+          code: message.code,
+          config: message.config,
+          source: message.source,
+        }
+      }
+      return null
+    case 'error':
+      return typeof message.message === 'string'
+        ? { type: 'error', message: message.message }
+        : null
+    case 'ended':
+      return message.reason === 'expired' || message.reason === 'not_found'
+        ? { type: 'ended', reason: message.reason }
+        : null
+    default:
+      return null
+  }
+}
+
+function isSameSnapshot(a: LiveSnapshot, b: LiveSnapshot): boolean {
+  return a.code === b.code && a.config === b.config
+}
+
+export function shouldSendEdit(
+  current: LiveSnapshot,
+  lastSynced: LiveSnapshot
+): boolean {
+  return !isSameSnapshot(current, lastSynced)
+}
+
+interface ApplySnapshotDeps {
+  current: () => LiveSnapshot
+  saveToHistory: (snapshot: LiveSnapshot) => void
+  load: (snapshot: LiveSnapshot) => void
+}
+
+/** Loads an agent snapshot, keeping the replaced state in history first so it can be recovered. */
+export function applyAgentSnapshot(
+  snapshot: LiveSnapshot,
+  { current, saveToHistory, load }: ApplySnapshotDeps
+): void {
+  const before = current()
+  if (isSameSnapshot(before, snapshot)) return
+  saveToHistory(before)
+  load(snapshot)
+}
+
+/** Exponential backoff in ms (1s to 16s); null once the attempts are exhausted. */
+export function nextReconnectDelay(attempt: number): number | null {
+  return attempt < MAX_RECONNECT_ATTEMPTS
+    ? RECONNECT_BASE_DELAY_MS * 2 ** attempt
+    : null
+}

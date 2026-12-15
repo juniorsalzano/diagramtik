@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { matchThemeToColorScheme, parseMermaidConfig } from '@/lib/mermaid-config';
+import { buildMermaidInitConfig, matchThemeToColorScheme, parseMermaidConfig } from '@/lib/mermaid-config';
 
 interface RenderResult {
   svg: string;
@@ -54,7 +54,7 @@ export function useMermaidRender({ code, configJson, rough = false, isDark, debo
         const config =
           isDark === undefined ? parsedConfig : { ...parsedConfig, theme: matchThemeToColorScheme(parsedConfig.theme, isDark) };
         const { default: mermaid } = await import('mermaid');
-        mermaid.initialize({ ...config, ...(rough && { look: 'handDrawn' }), startOnLoad: false });
+        mermaid.initialize(buildMermaidInitConfig(config, rough));
         await mermaid.parse(code);
         hideReactInternalsFromJson();
         const { svg } = await mermaid.render(`diagram-${++renderCounter}`, code);
