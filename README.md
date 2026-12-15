@@ -1,6 +1,8 @@
-# DiagramTik
+<p align="center">
+  <img src="public/logo.svg" width="96" height="96" alt="Logo do DiagramTik: um fluxograma de três nós cujas ligações formam um check">
+</p>
 
-![DiagramTik Logo](https://via.placeholder.com/200x60/000000/FFFFFF?text=DiagramTik)
+<h1 align="center">DiagramTik</h1>
 
 > Um clone moderno do Mermaid.live com foco em performance, experiência do usuário e monetização sustentável.
 
@@ -116,6 +118,19 @@ pnpm dev
 - [ ] SSO empresarial
 - [ ] API access
 - [ ] Analytics avançado
+
+## 🎨 Identidade visual
+
+A marca é um fluxograma de três nós cujas ligações desenham um ✓ (o "Tik" do nome).
+
+| Token | Cor | Uso |
+| --- | --- | --- |
+| Navy | `#14213D` | Fundo do selo, `theme-color` |
+| Mint | `#2EE6A6` | O ✓ da marca |
+| Primary (claro) | `#0B7A5C` | Botões e destaques no tema claro |
+| Primary (escuro) | `#5EF0BF` | Botões e destaques no tema escuro |
+
+Arquivos: [`src/components/brand/logo.tsx`](src/components/brand/logo.tsx) (componente), [`src/app/icon.svg`](src/app/icon.svg) (favicon), [`src/app/apple-icon.png`](src/app/apple-icon.png) e [`public/logo.svg`](public/logo.svg).
 
 ## 🎨 Design Guidelines
 

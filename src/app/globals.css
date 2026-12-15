@@ -11,8 +11,10 @@
   --card: #ffffff;
   --muted-foreground: #6b7280;
   --border: #e5e7eb;
-  --primary: #e0095f;
+  --primary: #0b7a5c;
   --primary-foreground: #ffffff;
+  --brand-navy: #14213d;
+  --brand-mint: #2ee6a6;
   --canvas: #ffffff;
   --canvas-dot: #d1d5db;
   --destructive: #dc2626;
@@ -26,8 +28,8 @@
   --card: #111827;
   --muted-foreground: #9ca3af;
   --border: #374151;
-  --primary: #f0437f;
-  --primary-foreground: #ffffff;
+  --primary: #5ef0bf;
+  --primary-foreground: #0b2a22;
   --canvas: #0b1120;
   --canvas-dot: #263041;
   --destructive: #f87171;
@@ -43,6 +45,8 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-mint: var(--brand-mint);
   --color-canvas: var(--canvas);
   --color-destructive: var(--destructive);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;

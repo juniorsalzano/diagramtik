@@ -1,6 +1,7 @@
 'use client';
 
-import { History, Workflow } from 'lucide-react';
+import { History } from 'lucide-react';
+import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
 
 interface AppHeaderProps {
@@ -21,12 +22,9 @@ function GitHubIcon({ className }: { className?: string }) {
 export default function AppHeader({ onOpenHistory, onOpenShare }: AppHeaderProps) {
   return (
     <header className="flex h-16 shrink-0 items-center justify-between px-6">
-      <div className="flex items-center gap-2.5">
-        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary">
-          <Workflow className="h-4 w-4 text-primary-foreground" />
-        </div>
-        <h1 className="text-lg font-medium text-primary">DiagramTik Live Editor</h1>
-      </div>
+      <h1>
+        <Logo label="DiagramTik Live Editor" />
+      </h1>
 
       <div className="flex items-center gap-2">
         <a

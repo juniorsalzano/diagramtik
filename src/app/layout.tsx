@@ -18,9 +18,11 @@ export const metadata: Metadata = {
   description: "Modern diagram editor with real-time preview. Create flowcharts, sequence diagrams, and more with Mermaid syntax.",
   keywords: ["diagram", "mermaid", "flowchart", "editor", "visualization"],
   authors: [{ name: "DiagramTik" }],
+  applicationName: "DiagramTik",
 };
 
 export const viewport = {
+  themeColor: "#14213d",
   width: "device-width",
   initialScale: 1,
 };
