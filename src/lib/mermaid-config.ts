@@ -87,7 +87,8 @@ export function buildMermaidInitConfig(
   config: MermaidConfig,
   rough: boolean
 ): MermaidConfig {
-  const { dompurifyConfig: _ignored, ...safeConfig } = config
+  const safeConfig = { ...config };
+  delete safeConfig.dompurifyConfig;
   return {
     ...safeConfig,
     ...(rough && { look: 'handDrawn' }),
