@@ -2,6 +2,9 @@ export const LIVE_SERVER_URL =
   process.env.NEXT_PUBLIC_LIVE_SERVER_URL ??
   'wss://diagramtik-mcp.diagramtik-mcp.workers.dev'
 
+/** WebSocket close code the server uses when the session does not exist. */
+export const SESSION_ENDED_CLOSE_CODE = 4404
+
 /** How long the editor waits after the last keystroke before sending an edit to the session. */
 export const LIVE_EDIT_DEBOUNCE_MS = 500
 

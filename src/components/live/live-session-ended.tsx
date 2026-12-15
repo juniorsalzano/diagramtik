@@ -11,11 +11,13 @@ interface LiveSessionEndedProps {
 
 const ENDED_MESSAGES = {
   not_found: 'Esta sessão ao vivo não existe ou já expirou.',
+  unreachable: 'Não foi possível reconectar à sessão ao vivo. Recarregue a página para tentar de novo.',
   default: 'Esta sessão ao vivo expirou ou não existe. Peça ao agente para abrir uma nova.',
 } as const;
 
 export default function LiveSessionEnded({ reason, onClose }: LiveSessionEndedProps) {
-  const message = reason === 'not_found' ? ENDED_MESSAGES.not_found : ENDED_MESSAGES.default;
+  const message =
+    reason === 'not_found' || reason === 'unreachable' ? ENDED_MESSAGES[reason] : ENDED_MESSAGES.default;
 
   return (
     <div className="px-6 pb-4">

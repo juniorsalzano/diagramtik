@@ -52,7 +52,14 @@ export default function EditPage() {
         onOpenHistory={() => setOpenDialog('history')}
         onOpenShare={() => setOpenDialog('share')}
         liveSlot={
-          isActiveLiveStatus(live.status) && <LiveSessionBadge status={live.status} onDisconnect={live.disconnect} />
+          isActiveLiveStatus(live.status) && (
+            <LiveSessionBadge
+              status={live.status}
+              isOutOfSync={live.isOutOfSync}
+              syncError={live.syncError}
+              onDisconnect={live.disconnect}
+            />
+          )
         }
       />
       {live.status === 'ended' && <LiveSessionEnded reason={live.endReason} onClose={live.disconnect} />}
