@@ -5,6 +5,8 @@ import {
   nextReconnectDelay,
   parseServerMessage,
   readLiveSessionId,
+  removeLiveParam,
+  resolveLiveSessionId,
   shouldSendEdit,
 } from './live-session'
 
@@ -104,5 +106,31 @@ describe('nextReconnectDelay', () => {
       1000, 2000, 4000, 8000, 16000,
     ])
     expect(nextReconnectDelay(5)).toBeNull()
+  })
+})
+
+const OTHER_ID = 'ABCDEFGHIJKLMNOPQRSTUV'
+
+describe('resolveLiveSessionId', () => {
+  it('prefers the URL', () =>
+    expect(resolveLiveSessionId(`?live=${ID}`, OTHER_ID)).toBe(ID))
+  it('falls back to storage', () => {
+    expect(resolveLiveSessionId('', OTHER_ID)).toBe(OTHER_ID)
+    expect(resolveLiveSessionId('?live=abc', OTHER_ID)).toBe(OTHER_ID)
+  })
+  it('ignores invalid stored ids', () => {
+    expect(resolveLiveSessionId('', 'abc')).toBeNull()
+    expect(resolveLiveSessionId('', null)).toBeNull()
+  })
+})
+
+describe('removeLiveParam', () => {
+  it('keeps other params and the hash', () => {
+    expect(
+      removeLiveParam({ pathname: '/edit', search: `?live=${ID}&x=1`, hash: '#pako:abc' })
+    ).toBe('/edit?x=1#pako:abc')
+    expect(
+      removeLiveParam({ pathname: '/edit', search: `?live=${ID}`, hash: '#pako:abc' })
+    ).toBe('/edit#pako:abc')
   })
 })

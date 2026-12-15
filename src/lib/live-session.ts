@@ -24,6 +24,30 @@ export function readLiveSessionId(search: string): string | null {
   return id !== null && SESSION_ID_PATTERN.test(id) ? id : null
 }
 
+export const LIVE_SESSION_STORAGE_KEY = 'diagramtik-live-session'
+
+/** The id in the URL wins; otherwise the one kept in the tab's storage, if valid. */
+export function resolveLiveSessionId(
+  search: string,
+  storedId: string | null
+): string | null {
+  const fromUrl = readLiveSessionId(search)
+  if (fromUrl) return fromUrl
+  return storedId !== null && SESSION_ID_PATTERN.test(storedId) ? storedId : null
+}
+
+/** Path + query without `live` + hash, with no dangling `?`. */
+export function removeLiveParam(url: {
+  pathname: string
+  search: string
+  hash: string
+}): string {
+  const params = new URLSearchParams(url.search)
+  params.delete('live')
+  const query = params.toString()
+  return `${url.pathname}${query ? `?${query}` : ''}${url.hash}`
+}
+
 export function buildLiveSocketUrl(baseUrl: string, sessionId: string): string {
   return `${baseUrl}/sessions/${sessionId}/ws`
 }

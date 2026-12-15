@@ -9,7 +9,9 @@ import {
   buildLiveSocketUrl,
   nextReconnectDelay,
   parseServerMessage,
-  readLiveSessionId,
+  LIVE_SESSION_STORAGE_KEY,
+  removeLiveParam,
+  resolveLiveSessionId,
   shouldSendEdit,
   type LiveSnapshot,
 } from '@/lib/live-session';
@@ -34,11 +36,35 @@ function saveToHistory(snapshot: LiveSnapshot) {
   useHistoryStore.getState().addEntry('auto', snapshot);
 }
 
+/** sessionStorage can be blocked by the browser; then the session just lives in the URL. */
+function readStoredSessionId(): string | null {
+  try {
+    return window.sessionStorage.getItem(LIVE_SESSION_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeSessionId(id: string) {
+  try {
+    window.sessionStorage.setItem(LIVE_SESSION_STORAGE_KEY, id);
+  } catch {
+    // Storage blocked: keep going with the URL only.
+  }
+}
+
+function clearStoredSessionId() {
+  try {
+    window.sessionStorage.removeItem(LIVE_SESSION_STORAGE_KEY);
+  } catch {
+    // Nothing to clear.
+  }
+}
+
 /** Drops `?live=` from the address bar, keeping the path and the `#pako:` hash. */
 function removeLiveParamFromUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete('live');
-  window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  if (!new URLSearchParams(window.location.search).has('live')) return;
+  window.history.replaceState(null, '', removeLiveParam(window.location));
 }
 
 /**
@@ -53,7 +79,13 @@ export function useLiveSession() {
   const [syncError, setSyncError] = useState<string | null>(null);
 
   useEffect(() => {
-    setSessionId(readLiveSessionId(window.location.search));
+    const id = resolveLiveSessionId(window.location.search, readStoredSessionId());
+    if (id) {
+      // Keep the id out of the address bar so copying the link does not share write access.
+      storeSessionId(id);
+      removeLiveParamFromUrl();
+    }
+    setSessionId(id);
   }, []);
 
   useEffect(() => {
@@ -70,6 +102,7 @@ export function useLiveSession() {
 
     const end = (reason: LiveEndReason) => {
       hasEnded = true;
+      clearStoredSessionId();
       setEndReason(reason);
       setStatus('ended');
     };
@@ -154,6 +187,7 @@ export function useLiveSession() {
   }, [sessionId]);
 
   const disconnect = useCallback(() => {
+    clearStoredSessionId();
     removeLiveParamFromUrl();
     setSessionId(null);
     setStatus('idle');
