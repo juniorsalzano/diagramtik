@@ -117,15 +117,19 @@ interface ApplySnapshotDeps {
   load: (snapshot: LiveSnapshot) => void
 }
 
-/** Loads an agent snapshot, keeping the replaced state in history first so it can be recovered. */
+/**
+ * Loads an agent snapshot, keeping the replaced state in history first so it can be recovered.
+ * Returns whether the editor content changed.
+ */
 export function applyAgentSnapshot(
   snapshot: LiveSnapshot,
   { current, saveToHistory, load }: ApplySnapshotDeps
-): void {
+): boolean {
   const before = current()
-  if (isSameSnapshot(before, snapshot)) return
+  if (isSameSnapshot(before, snapshot)) return false
   saveToHistory(before)
   load(snapshot)
+  return true
 }
 
 /** Exponential backoff in ms (1s to 16s); null once the attempts are exhausted. */

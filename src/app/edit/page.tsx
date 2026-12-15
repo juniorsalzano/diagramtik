@@ -98,7 +98,7 @@ export default function EditPage() {
         </div>
 
         <div className="min-w-0 flex-1 overflow-hidden rounded-xl">
-          <DiagramPreview svgContent={svg} showGrid={grid} onFullScreen={handleFullScreen}>
+          <DiagramPreview svgContent={svg} showGrid={grid} refitKey={live.agentUpdateCount} onFullScreen={handleFullScreen}>
             <CanvasToolbar />
             <CanvasStatus />
           </DiagramPreview>

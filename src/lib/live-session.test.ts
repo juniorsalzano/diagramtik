@@ -90,7 +90,7 @@ describe('applyAgentSnapshot', () => {
     const next = { code: 'new', config: '{}' }
     const saveToHistory = vi.fn(() => calls.push('save'))
     const load = vi.fn(() => calls.push('load'))
-    applyAgentSnapshot(next, { current: () => current, saveToHistory, load })
+    expect(applyAgentSnapshot(next, { current: () => current, saveToHistory, load })).toBe(true)
     expect(saveToHistory).toHaveBeenCalledWith(current)
     expect(load).toHaveBeenCalledWith(next)
     expect(calls).toEqual(['save', 'load'])
@@ -99,10 +99,12 @@ describe('applyAgentSnapshot', () => {
   it('does nothing when the snapshot equals the current state', () => {
     const saveToHistory = vi.fn()
     const load = vi.fn()
-    applyAgentSnapshot(
-      { code: 'a', config: '{}' },
-      { current: () => ({ code: 'a', config: '{}' }), saveToHistory, load }
-    )
+    expect(
+      applyAgentSnapshot(
+        { code: 'a', config: '{}' },
+        { current: () => ({ code: 'a', config: '{}' }), saveToHistory, load }
+      )
+    ).toBe(false)
     expect(saveToHistory).not.toHaveBeenCalled()
     expect(load).not.toHaveBeenCalled()
   })
