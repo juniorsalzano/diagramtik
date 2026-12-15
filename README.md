@@ -98,6 +98,8 @@ pnpm dev
 - [x] Persistência local
 - [x] Exportação básica (PNG/SVG)
 - [x] Compartilhamento via URL (formato `#pako:` compatível com links do mermaid.live)
+- [x] Layout fiel ao mermaid.live: Sample Diagrams, Actions (PNG/SVG/MMD, copiar imagem e Markdown), Share com embed, histórico (Saved/Timeline), modo rough, grade e divisor redimensionável
+- [x] Mermaid 12 com temas `redux-*` acompanhando o modo claro/escuro da interface
 
 ### Phase 2 - Freemium
 - [ ] Sistema de autenticação

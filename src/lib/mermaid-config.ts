@@ -1,21 +1,44 @@
 import type { MermaidConfig } from 'mermaid';
 
-export const DEFAULT_MERMAID_CONFIG = JSON.stringify({ theme: 'dark' }, null, 2);
+export const DEFAULT_MERMAID_CONFIG = JSON.stringify({ theme: 'redux-color' }, null, 2);
 
-const SUPPORTED_THEMES = ['default', 'dark', 'forest', 'neutral', 'base'] as const;
-type SupportedTheme = (typeof SUPPORTED_THEMES)[number];
+type MermaidTheme = NonNullable<MermaidConfig['theme']>;
 
-function isSupportedTheme(theme: unknown): theme is SupportedTheme {
-  return SUPPORTED_THEMES.includes(theme as SupportedTheme);
+const SUPPORTED_THEMES: readonly MermaidTheme[] = [
+  'default',
+  'base',
+  'dark',
+  'forest',
+  'neutral',
+  'neo',
+  'neo-dark',
+  'redux',
+  'redux-dark',
+  'redux-color',
+  'redux-dark-color',
+  'null',
+];
+
+/** Unknown themes (e.g. from a newer mermaid.live) fall back to the closest supported one. */
+function normalizeTheme(theme: unknown): MermaidTheme | undefined {
+  if (theme === undefined || SUPPORTED_THEMES.includes(theme as MermaidTheme)) {
+    return theme as MermaidTheme | undefined;
+  }
+  return String(theme).includes('dark') ? 'redux-dark-color' : 'redux-color';
 }
 
-/**
- * Newer mermaid.live links may reference themes that the installed mermaid
- * version does not ship (e.g. "redux-dark-color"). Map them to the closest one.
- */
-function normalizeTheme(theme: unknown): SupportedTheme | undefined {
-  if (theme === undefined || isSupportedTheme(theme)) return theme;
-  return String(theme).includes('dark') ? 'dark' : 'default';
+/** Light/dark counterparts, so the diagram follows the editor's color scheme (as mermaid.live does). */
+const THEME_PAIRS: readonly [light: MermaidTheme, dark: MermaidTheme][] = [
+  ['default', 'dark'],
+  ['neo', 'neo-dark'],
+  ['redux', 'redux-dark'],
+  ['redux-color', 'redux-dark-color'],
+];
+
+export function matchThemeToColorScheme(theme: MermaidTheme | undefined, isDark: boolean): MermaidTheme | undefined {
+  const pair = THEME_PAIRS.find((candidate) => candidate.includes(theme as MermaidTheme));
+  if (!pair) return theme;
+  return isDark ? pair[1] : pair[0];
 }
 
 /** Parses the user-provided JSON config. Throws with a readable message when invalid. */
@@ -33,4 +56,9 @@ export function parseMermaidConfig(json: string): MermaidConfig {
 
   const config = parsed as MermaidConfig;
   return { ...config, theme: normalizeTheme(config.theme) };
+}
+
+/** Background used when rasterizing, so light and dark themes stay readable. */
+export function getExportBackground(isDark: boolean): string {
+  return isDark ? '#111827' : '#ffffff';
 }

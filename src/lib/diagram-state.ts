@@ -52,3 +52,9 @@ export function deserializeState(hash: string): SerializedState | null {
 export function buildStateUrl(path: '/edit' | '/view', state: SerializedState): string {
   return `${window.location.origin}${path}#${serializeState(state)}`;
 }
+
+/** Markdown snippet that embeds the diagram as an image (rendered by mermaid.ink) linking back to the editor. */
+export function buildMarkdownSnippet(state: SerializedState): string {
+  const serialized = serializeState(state);
+  return `[![](https://mermaid.ink/img/${serialized}?type=png)](${window.location.origin}/edit#${serialized})`;
+}

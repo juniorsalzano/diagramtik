@@ -6,14 +6,16 @@ import { useDiagramStore } from '@/stores/diagram';
 
 const URL_SYNC_DEBOUNCE_MS = 500;
 
+function writeStateToHash() {
+  const hash = `#${serializeState(useDiagramStore.getState().toSerializedState())}`;
+  if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+}
+
 /**
  * Loads the diagram from a `#pako:` hash on mount and keeps the hash
  * updated as the user edits, so the address bar is always a shareable link.
  */
 export function useUrlStateSync() {
-  const code = useDiagramStore((state) => state.code);
-  const config = useDiagramStore((state) => state.config);
-
   useEffect(() => {
     const loadFromHash = () => {
       const state = deserializeState(window.location.hash);
@@ -21,15 +23,19 @@ export function useUrlStateSync() {
     };
 
     loadFromHash();
+    writeStateToHash();
     window.addEventListener('hashchange', loadFromHash);
-    return () => window.removeEventListener('hashchange', loadFromHash);
-  }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const hash = `#${serializeState(useDiagramStore.getState().toSerializedState())}`;
-      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
-    }, URL_SYNC_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [code, config]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const unsubscribe = useDiagramStore.subscribe(() => {
+      clearTimeout(timer);
+      timer = setTimeout(writeStateToHash, URL_SYNC_DEBOUNCE_MS);
+    });
+
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+      window.removeEventListener('hashchange', loadFromHash);
+    };
+  }, []);
 }

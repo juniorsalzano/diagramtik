@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
+import mermaidPackage from "mermaid/package.json";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: {
+    NEXT_PUBLIC_MERMAID_VERSION: mermaidPackage.version,
+  },
 };
 
 export default nextConfig;

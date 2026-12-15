@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import DiagramPreview from '@/components/diagram-preview';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useMermaidRender } from '@/hooks/use-mermaid-render';
 import { deserializeState, type SerializedState } from '@/lib/diagram-state';
 
@@ -10,7 +11,14 @@ type ViewState = SerializedState | 'invalid' | null;
 export default function ViewPage() {
   const [state, setState] = useState<ViewState>(null);
   const diagram = state && state !== 'invalid' ? state : null;
-  const { svg, error } = useMermaidRender(diagram?.code ?? '', diagram?.mermaid ?? '{}', 0);
+  const { isDark } = useColorScheme();
+  const { svg, error } = useMermaidRender({
+    isDark,
+    code: diagram?.code ?? '',
+    configJson: diagram?.mermaid ?? '{}',
+    rough: diagram?.rough === true,
+    debounceMs: 0,
+  });
 
   useEffect(() => {
     const loadFromHash = () => setState(deserializeState(window.location.hash) ?? 'invalid');
@@ -21,7 +29,7 @@ export default function ViewPage() {
 
   if (state === 'invalid' || (error && !svg)) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-gray-900 p-8 text-center text-gray-400">
+      <div className="flex h-screen w-full items-center justify-center bg-canvas p-8 text-center text-muted-foreground">
         {state === 'invalid' ? 'Diagrama não encontrado ou link inválido.' : `Erro ao renderizar o diagrama: ${error}`}
       </div>
     );

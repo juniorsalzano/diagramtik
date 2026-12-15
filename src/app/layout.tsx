@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DiagramTik - Create Beautiful Diagrams",
+  title: "DiagramTik Live Editor",
   description: "Modern diagram editor with real-time preview. Create flowcharts, sequence diagrams, and more with Mermaid syntax.",
   keywords: ["diagram", "mermaid", "flowchart", "editor", "visualization"],
   authors: [{ name: "DiagramTik" }],
@@ -31,6 +32,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning={true}>
+      <head>
+        {/* Applies the saved color scheme before paint to avoid a flash of the wrong theme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
